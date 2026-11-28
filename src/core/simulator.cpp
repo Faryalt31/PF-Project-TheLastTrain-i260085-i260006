@@ -215,7 +215,7 @@ void runSimulation(int& playerFloor, int& playerRoom,
                 handleMoveCommand(targetFloor, targetRoom, playerFloor, playerRoom,
                                   energy, time, horizontalConn, inventory,
                                   inventoryCount, emergencyTripsLeft,
-                                  objectives[OBJ_LIFT2_ACTIVE]);
+                                  objectives[OBJ_FUSE_INSTALLED] && objectives[OBJ_LIFT_PASS]);
             }
         } else if (command == "save") {
             if (saveGameStateToFile("out/savegame.txt", playerFloor, playerRoom,
@@ -277,19 +277,16 @@ bool handleMoveCommand(int targetFloor, int targetRoom,
         return false;
     }
 
-    int deltaEnergy = COST_MOVE_ORDINARY_ENERGY;
-    int deltaTime = COST_MOVE_ORDINARY_TIME;
-    if (connection == CONN_WINDOW) {
-        deltaEnergy = COST_MOVE_WINDOW_ENERGY;
-        deltaTime = COST_MOVE_WINDOW_TIME;
-    } else if (connection == '1' || connection == '2' || connection == 'S') {
-        deltaEnergy = COST_MOVE_LIFT_ENERGY;
-        deltaTime = COST_MOVE_LIFT_TIME;
+    int deltaEnergy = 0;
+    int deltaTime = 0;
+    if (!getMoveCost(connection, deltaEnergy, deltaTime)) {
+        std::cout << "That connection cannot be used for movement.\n";
+        return false;
     }
 
     applyResourceDelta(energy, time, deltaEnergy, deltaTime);
-    if (connection == '2' && !lift2Operational && emergencyTripsLeft > 0) {
-        --emergencyTripsLeft;
+    if (connection == CONN_LIFT_2 && !lift2Operational && emergencyTripsLeft > 0) {
+        --emergencyTripsLeft;   // emergency trip used (only before the lift is repaired)
     }
 
     currentFloor = targetFloor;
