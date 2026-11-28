@@ -1,0 +1,5 @@
+---
+triple:          'arm64-apple-darwin'
+binary-path:     '/Users/ayshaaslam/Documents/PF-Project-TheLastTrain-i260085-i260006/src/core/logger'
+relocations:     []
+...

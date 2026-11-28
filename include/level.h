@@ -3,6 +3,9 @@
 
 #include "state.h"
 
+// Returns true if floor/room are inside the facility (F1-F5, R1-R4).
+bool isValidRoom(int floor, int room);
+
 // Building & Level Parsing using primitive parallel arrays
 bool loadBuildingMap(const char* filename,
                      char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1],
@@ -17,6 +20,8 @@ bool loadInitialState(const char* filename,
 
 bool validateStartingRoom(int startFloor, int startRoom,
                           const char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1]);
+
+char getVerticalConnType(int fromFloor, int fromRoom, int toFloor, int toRoom);
 
 const char* getEntityName(char entitySymbol);
 
