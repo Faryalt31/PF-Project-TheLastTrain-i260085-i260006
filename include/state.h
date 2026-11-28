@@ -48,4 +48,9 @@ const int OBJ_MISSION_WON       = 14;
 const int OBJ_MISSION_FAILED    = 15;
 const int NUM_OBJECTIVES        = 16;
 
+// new constants 
+const char CONN_STAIRCASE = 'S'; 
+const char CONN_LIFT_1 = '1';
+const char CONN_LIFT_2 = '2'; 
+
 #endif // STATE_H
