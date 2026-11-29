@@ -4,6 +4,8 @@
 #include <fstream>
 #include <string>
 
+using namespace std;
+
 bool saveGameStateToFile(const char* filename,
                          int playerFloor, int playerRoom,
                          int energy, int time, int score,
@@ -13,7 +15,7 @@ bool saveGameStateToFile(const char* filename,
                          const int entityCounts[NUM_FLOORS][ROOMS_PER_FLOOR])
 {
     if (!filename || inventoryCount < 0 || inventoryCount > MAX_INVENTORY_CAPACITY) return false;
-    std::ofstream out(filename);
+    ofstream out(filename);
     if (!out) return false;
     out << "LAST_TRAIN_SAVE_V1\n" << playerFloor << ' ' << playerRoom << '\n'
         << energy << ' ' << time << ' ' << score << '\n'
@@ -43,9 +45,9 @@ bool loadGameStateFromFile(const char* filename,
                            int entityCounts[NUM_FLOORS][ROOMS_PER_FLOOR])
 {
     if (!filename) return false;
-    std::ifstream in(filename);
+    ifstream in(filename);
     if (!in) return false;
-    std::string magic;
+    string magic;
     int pf, pr, en, tm, sc, ic, trips;
     if (!(in >> magic) || magic != "LAST_TRAIN_SAVE_V1" ||
         !(in >> pf >> pr >> en >> tm >> sc >> ic >> trips)) return false;
@@ -85,7 +87,7 @@ void writeGameSummaryReport(const char* filename, int score, int remainingEnergy
                             int remainingTime, const bool objectives[NUM_OBJECTIVES], bool victory)
 {
     if (!filename) return;
-    std::ofstream out(filename);
+    ofstream out(filename);
     if (!out) return;
     const char* names[NUM_OBJECTIVES] = {
         "Master Key", "Clue 4", "Clue 2", "Clue 7", "Cabinet unlocked", "Train Key",

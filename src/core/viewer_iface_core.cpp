@@ -1,7 +1,8 @@
-
 #include "viewer_iface.h"
 #include "util.h"
 #include <iostream>
+
+using namespace std;
 
 // Terminal UI and dashboard rendering using primitive parameters
 
@@ -11,18 +12,18 @@ void renderDashboard(int playerFloor, int playerRoom, int energy, int time, int 
                      int emergencyTripsLeft)
 {
     printHeader("THE LAST TRAIN - STATUS");
-    std::cout << "Location: F" << playerFloor << "-R" << playerRoom << '\n'
-              << "Energy: " << energy << "/" << MAX_ENERGY << '\n'
-              << "Time:   " << time << "/" << MAX_TIME << '\n'
-              << "Score:  " << score << '\n'
-              << "Emergency Lift 2 trips: " << emergencyTripsLeft << '\n'
-              << "Inventory: ";
-    if (inventoryCount == 0) std::cout << "(empty)";
+    cout << "Location: F" << playerFloor << "-R" << playerRoom << '\n'
+         << "Energy: " << energy << "/" << MAX_ENERGY << '\n'
+         << "Time:   " << time << "/" << MAX_TIME << '\n'
+         << "Score:  " << score << '\n'
+         << "Emergency Lift 2 trips: " << emergencyTripsLeft << '\n'
+         << "Inventory: ";
+    if (inventoryCount == 0) cout << "(empty)";
     for (int i = 0; i < inventoryCount; ++i) {
-        std::cout << inventory[i];
-        if (i + 1 < inventoryCount) std::cout << ' ';
+        cout << inventory[i];
+        if (i + 1 < inventoryCount) cout << ' ';
     }
-    std::cout << "\n";
+    cout << "\n";
 }
 
 void renderRoomDetails(int floor, int room,
@@ -30,14 +31,14 @@ void renderRoomDetails(int floor, int room,
                        int entityCount)
 {
     if (floor < 1 || floor > NUM_FLOORS || room < 1 || room > ROOMS_PER_FLOOR) return;
-    std::cout << "\nRoom F" << floor << "-R" << room << " contains: ";
+    cout << "\nRoom F" << floor << "-R" << room << " contains: ";
     bool found = false;
     for (int i = 0; i < entityCount && i < MAX_ENTITIES_PER_ROOM; ++i) {
         char symbol = roomEntities[floor - 1][room - 1][i];
-        if (symbol != ENT_NONE) { std::cout << symbol << ' '; found = true; }
+        if (symbol != ENT_NONE) { cout << symbol << ' '; found = true; }
     }
-    if (!found) std::cout << "no visible items";
-    std::cout << '\n';
+    if (!found) cout << "no visible items";
+    cout << '\n';
 }
 
 void renderAsciiBuilding(int playerFloor, int playerRoom)
@@ -45,14 +46,14 @@ void renderAsciiBuilding(int playerFloor, int playerRoom)
     printHeader("BUILDING MAP (P = YOU)");
     for (int f = NUM_FLOORS; f >= 1; --f) {
         for (int r = 1; r <= ROOMS_PER_FLOOR; ++r) {
-            std::cout << "[";
-            if (f == playerFloor && r == playerRoom) std::cout << 'P';
-            else std::cout << 'F' << f << 'R' << r;
-            std::cout << "] ";
+            cout << "[";
+            if (f == playerFloor && r == playerRoom) cout << 'P';
+            else cout << 'F' << f << 'R' << r;
+            cout << "] ";
         }
-        std::cout << '\n';
+        cout << '\n';
     }
-    std::cout << "Connections: doors, windows, locked door, stairs, Lift 1 and Lift 2.\n";
+    cout << "Connections: doors, windows, locked door, stairs, Lift 1 and Lift 2.\n";
 }
 
 void renderObjectivesChecklist(const bool objectives[NUM_OBJECTIVES])
@@ -65,5 +66,5 @@ void renderObjectivesChecklist(const bool objectives[NUM_OBJECTIVES])
     };
     printHeader("OBJECTIVES");
     for (int i = 0; i < NUM_OBJECTIVES; ++i)
-        std::cout << (objectives[i] ? "[X] " : "[ ] ") << names[i] << '\n';
+        cout << (objectives[i] ? "[X] " : "[ ] ") << names[i] << '\n';
 }

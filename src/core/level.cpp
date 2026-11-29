@@ -1,6 +1,8 @@
 #include "level.h"
 #include "util.h"
 
+using namespace std;
+
 // Modular implementation using primitive arrays for map parsing and verification
 
 
@@ -35,26 +37,26 @@ static bool isKnownEntitySymbol(char c) {
 // Reads the map block: lines from the first non-blank line up to the next blank line.
 // Returns the number of lines stored, or -1 if the file cannot be opened.
 static int readMapBlock(const char* filename, char lines[MAP_MAX_LINES][MAX_LINE_LEN]) {
-    FILE* fp = std::fopen(filename, "r");
+    FILE* fp = fopen(filename, "r");
     if (fp == nullptr) return -1;
 
     int count = 0;
     char buffer[MAX_LINE_LEN];
-    while (std::fgets(buffer, MAX_LINE_LEN, fp) != nullptr) {
+    while (fgets(buffer, MAX_LINE_LEN, fp) != nullptr) {
         if (isBlankLine(buffer)) {
             if (count > 0) break;      // blank line after the map ends the block
             continue;                  // leading blank lines are skipped
         }
         if (count >= MAP_MAX_LINES) {
-            std::fprintf(stderr, "Warning: map longer than %d lines; the rest is ignored.\n",
-                         MAP_MAX_LINES);
+            fprintf(stderr, "Warning: map longer than %d lines; the rest is ignored.\n",
+                    MAP_MAX_LINES);
             break;
         }
-        std::strncpy(lines[count], buffer, MAX_LINE_LEN - 1);
+        strncpy(lines[count], buffer, MAX_LINE_LEN - 1);
         lines[count][MAX_LINE_LEN - 1] = '\0';
         count++;
     }
-    std::fclose(fp);
+    fclose(fp);
     return count;
 }
 
@@ -72,18 +74,18 @@ static bool findRoomLabels(char lines[MAP_MAX_LINES][MAX_LINE_LEN], int lineCoun
         for (int j = 0; lines[i][j] != '\0'; j++) {
             // Pattern F<digit>-R<digit>. Each check only runs if the previous one passed,
             // so we never read past the string terminator.
-            if (lines[i][j] == 'F' && std::isdigit((unsigned char)lines[i][j + 1]) &&
+            if (lines[i][j] == 'F' && isdigit((unsigned char)lines[i][j + 1]) &&
                 lines[i][j + 2] == '-' && lines[i][j + 3] == 'R' &&
-                std::isdigit((unsigned char)lines[i][j + 4])) {
+                isdigit((unsigned char)lines[i][j + 4])) {
 
                 int floor = lines[i][j + 1] - '0';
                 int room  = lines[i][j + 4] - '0';
                 if (!isValidRoom(floor, room)) {
-                    std::fprintf(stderr, "Error: map label F%d-R%d is out of range.\n", floor, room);
+                    fprintf(stderr, "Error: map label F%d-R%d is out of range.\n", floor, room);
                     return false;
                 }
                 if (found[floor - 1][room - 1]) {
-                    std::fprintf(stderr, "Error: map label F%d-R%d appears twice.\n", floor, room);
+                    fprintf(stderr, "Error: map label F%d-R%d appears twice.\n", floor, room);
                     return false;
                 }
                 found[floor - 1][room - 1] = true;
@@ -98,16 +100,16 @@ static bool findRoomLabels(char lines[MAP_MAX_LINES][MAX_LINE_LEN], int lineCoun
     for (int f = 0; f < NUM_FLOORS; f++) {
         for (int r = 0; r < ROOMS_PER_FLOOR; r++) {
             if (!found[f][r]) {
-                std::fprintf(stderr, "Error: map is missing room F%d-R%d.\n", f + 1, r + 1);
+                fprintf(stderr, "Error: map is missing room F%d-R%d.\n", f + 1, r + 1);
                 return false;
             }
             if (labelLine[f][r] != labelLine[f][0]) {
-                std::fprintf(stderr, "Error: rooms of F%d are not on one map row.\n", f + 1);
+                fprintf(stderr, "Error: rooms of F%d are not on one map row.\n", f + 1);
                 return false;
             }
             if (r > 0 && labelCol[f][r] != labelCol[f][r - 1] + 12) {
-                std::fprintf(stderr, "Error: F%d-R%d is not aligned with the room grid.\n",
-                             f + 1, r + 1);
+                fprintf(stderr, "Error: F%d-R%d is not aligned with the room grid.\n",
+                        f + 1, r + 1);
                 return false;
             }
         }
@@ -135,12 +137,12 @@ static bool extractEntities(char lines[MAP_MAX_LINES][MAX_LINE_LEN], int lineCou
                 if (c == '\0') break;
                 if (c == ' ') continue;
                 if (!isKnownEntitySymbol(c)) {
-                    std::fprintf(stderr, "Warning: unknown map symbol '%c' in F%d-R%d ignored.\n",
-                                 c, f + 1, r + 1);
+                    fprintf(stderr, "Warning: unknown map symbol '%c' in F%d-R%d ignored.\n",
+                            c, f + 1, r + 1);
                     continue;
                 }
                 if (count >= MAX_ENTITIES_PER_ROOM) {
-                    std::fprintf(stderr, "Error: too many items in F%d-R%d.\n", f + 1, r + 1);
+                    fprintf(stderr, "Error: too many items in F%d-R%d.\n", f + 1, r + 1);
                     return false;
                 }
                 roomEntities[f][r][count] = c;
@@ -189,7 +191,7 @@ bool loadBuildingMap(const char* filename,
 
     int lineCount = readMapBlock(filename, mapLines);
     if (lineCount <= 0) {
-        std::fprintf(stderr, "Error: could not read map from %s\n", filename);
+        fprintf(stderr, "Error: could not read map from %s\n", filename);
         return false;
     }
 
@@ -216,7 +218,7 @@ bool loadInitialState(const char* filename,
                       char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount,
                       bool objectives[NUM_OBJECTIVES], int& emergencyTripsLeft) {
     if (filename == nullptr) return false;
-    FILE* fp = std::fopen(filename, "r");
+    FILE* fp = fopen(filename, "r");
     if (fp == nullptr) return false;
 
     // Defaults from config.h. All objectives start false, as the manual specifies.
@@ -228,8 +230,8 @@ bool loadInitialState(const char* filename,
     for (int i = 0; i < NUM_OBJECTIVES; i++) objectives[i] = false;
 
     char line[MAX_LINE_LEN];
-    while (std::fgets(line, MAX_LINE_LEN, fp) != nullptr) {
-        char* colon = std::strchr(line, ':');
+    while (fgets(line, MAX_LINE_LEN, fp) != nullptr) {
+        char* colon = strchr(line, ':');
         if (colon == nullptr) continue;
 
         *colon = '\0';
@@ -239,15 +241,15 @@ bool loadInitialState(const char* filename,
         trimWhitespace(value);
 
         if (stringEquals(key, "INITIAL_ENERGY")) {
-            energy = clampInt((int)std::strtol(value, nullptr, 10), 0, MAX_ENERGY);
+            energy = clampInt((int)strtol(value, nullptr, 10), 0, MAX_ENERGY);
         } else if (stringEquals(key, "INITIAL_TIME")) {
-            time = clampInt((int)std::strtol(value, nullptr, 10), 0, MAX_TIME);
+            time = clampInt((int)strtol(value, nullptr, 10), 0, MAX_TIME);
         } else if (stringEquals(key, "INITIAL_SCORE")) {
-            score = (int)std::strtol(value, nullptr, 10);
+            score = (int)strtol(value, nullptr, 10);
         } else if (stringEquals(key, "START_ROOM")) {
             // "PLAYER_SELECTS" leaves the choice to the player. "F<f>-R<r>" fixes it.
             int f = 0, r = 0;
-            if (std::sscanf(value, "F%d-R%d", &f, &r) == 2 && isValidRoom(f, r)) {
+            if (sscanf(value, "F%d-R%d", &f, &r) == 2 && isValidRoom(f, r)) {
                 playerFloor = f;
                 playerRoom = r;
             }
@@ -264,7 +266,7 @@ bool loadInitialState(const char* filename,
         // config.h and the manual define them.
     }
 
-    std::fclose(fp);
+    fclose(fp);
     return true;
 }
 
