@@ -1,0 +1,69 @@
+5 1
+inspect
+move 4 1
+inspect
+move 5 1
+inspect
+move 4 1
+inspect
+move 5 1
+inspect
+move 4 1
+inspect
+move 5 1
+inspect
+move 4 1
+inspect
+move 5 1
+inspect
+move 4 1
+inspect
+move 5 1
+inspect
+move 4 1
+inspect
+move 5 1
+inspect
+move 4 1
+inspect
+move 5 1
+inspect
+move 4 1
+inspect
+move 5 1
+inspect
+move 4 1
+inspect
+move 5 1
+inspect
+move 4 1
+inspect
+move 5 1
+inspect
+move 4 1
+inspect
+move 5 1
+inspect
+move 4 1
+inspect
+move 5 1
+inspect
+move 4 1
+inspect
+move 5 1
+inspect
+move 4 1
+inspect
+move 5 1
+inspect
+move 4 1
+inspect
+move 5 1
+inspect
+move 4 1
+inspect
+move 5 1
+inspect
+move 4 1
+inspect
+move 5 1

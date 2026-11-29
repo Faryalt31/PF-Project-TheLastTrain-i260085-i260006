@@ -6,6 +6,7 @@
 
 using namespace std;
 
+// writes the savegame file 
 bool saveGameStateToFile(const char* filename,
                          int playerFloor, int playerRoom,
                          int energy, int time, int score,
@@ -36,6 +37,7 @@ bool saveGameStateToFile(const char* filename,
     return static_cast<bool>(out);
 }
 
+// loads content back from the savegame file 
 bool loadGameStateFromFile(const char* filename,
                            int& playerFloor, int& playerRoom,
                            int& energy, int& time, int& score,
@@ -83,6 +85,8 @@ bool loadGameStateFromFile(const char* filename,
     return true;
 }
 
+
+// writes the game_summary.txt file 
 void writeGameSummaryReport(const char* filename, int score, int remainingEnergy,
                             int remainingTime, const bool objectives[NUM_OBJECTIVES], bool victory)
 {
@@ -95,9 +99,11 @@ void writeGameSummaryReport(const char* filename, int score, int remainingEnergy
         "Cat Carrier", "Cat secured", "Train prepared", "Mission won", "Mission failed"
     };
     out << "THE LAST TRAIN - FINAL SESSION SUMMARY\n"
-        << "Result: " << (victory ? "VICTORY" : "DEFEAT/QUIT") << '\n'
+        << "Result: " << (victory ? "VICTORY" :
+        (objectives[OBJ_MISSION_FAILED] ? "DEFEAT" : "QUIT/ABANDONED")) << '\n'
         << "Score: " << score << "\nRemaining Energy: " << remainingEnergy
         << "\nRemaining Time: " << remainingTime << "\n\nObjectives:\n";
+        
     for (int i = 0; i < NUM_OBJECTIVES; ++i)
         out << (objectives[i] ? "[X] " : "[ ] ") << names[i] << '\n';
 }

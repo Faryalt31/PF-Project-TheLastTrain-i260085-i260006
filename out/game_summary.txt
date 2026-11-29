@@ -1,0 +1,23 @@
+THE LAST TRAIN - FINAL SESSION SUMMARY
+Result: VICTORY
+Score: 520
+Remaining Energy: 15
+Remaining Time: 47
+
+Objectives:
+[X] Master Key
+[X] Clue 4
+[X] Clue 2
+[X] Clue 7
+[X] Cabinet unlocked
+[X] Train Key
+[X] Fuse collected
+[X] Fuse installed
+[X] Lift Pass
+[X] Lift 2 active
+[X] Passenger rescued
+[X] Cat Carrier
+[X] Cat secured
+[X] Train prepared
+[X] Mission won
+[ ] Mission failed

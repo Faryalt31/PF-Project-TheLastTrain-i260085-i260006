@@ -1,0 +1,50 @@
+5 1
+inspect
+move 4 1
+move 4 2
+collect medkit
+collect card
+move 4 1
+use medkit
+move 5 1
+move 5 2
+move 5 3
+collect carrier
+move 5 4
+collect token
+move 4 4
+move 4 3
+inspect
+move 4 4
+move 2 4
+move 2 3
+collect toolkit
+move 1 2
+collect key
+move 1 1
+move 2 1
+move 3 1
+move 3 2
+inspect
+collect fuse
+move 3 3
+use carrier
+move 3 4
+collect liftpass
+use fuse
+move 3 3
+move 3 2
+move 3 1
+move 2 1
+move 2 2
+move 1 2
+move 2 3
+move 2 4
+move 5 4
+move 5 3
+move 5 2
+move 5 1
+code 427
+collect trainkey
+move 5 2
+use trainkey
