@@ -44,7 +44,7 @@ The simulation is designed to produce reproducible results when given the same i
 The project includes input test files in the `data/` directory:
 
 - `test_win.txt` – Tests a successful mission completion.
-- `test_loose.txt` – Tests a mission failure scenario.
+- `test_loss.txt` – Tests a mission failure scenario.
 
 ### Steps to Verify Determinism
 
@@ -87,7 +87,7 @@ The project includes input test files in the `data/` directory:
 
 If both comparison commands produce no differences, the repeated runs generated identical terminal outputs and session summaries.
 
-The same procedure can be repeated with `data/test_loose.txt` to verify that the mission failure scenario also produces reproducible results.
+The same procedure can be repeated with `data/test_loss.txt` to verify that the mission failure scenario also produces reproducible results.
 
 ### Expected Results
 
